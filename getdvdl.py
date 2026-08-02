@@ -1,4 +1,4 @@
-#!/usr/bin/env python2
+#!/usr/bin/env python3
 import math
 from collections import OrderedDict
 
@@ -47,7 +47,7 @@ if __name__ == '__main__':
   prog = sys.argv[0]
 
   if len(sys.argv) < 4:
-    print >>sys.stderr, "Usage: %s skip glob_pattern windows" % prog
+    print("Usage: %s skip glob_pattern windows" % prog, file=sys.stderr)
     sys.exit(1)
 
   skip = int(sys.argv[1])
@@ -78,7 +78,7 @@ if __name__ == '__main__':
 
     os.chdir(cwd)
 
-  x = data.keys()
+  x = list(data.keys())
   y = [d[0] for d in data.values()]
 
   if extrap == 'linear':
@@ -110,8 +110,8 @@ if __name__ == '__main__':
   for a, b in zip(x, y):
     if a in data:
       v = data[a]
-      print a, v[0], v[1], v[2]
+      print(a, v[0], v[1], v[2])
     else:
-      print a, b
+      print(a, b)
 
-  print '# dG =', np.trapz(y, x)
+  print('# dG =', np.trapz(y, x))
